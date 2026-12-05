@@ -1,5 +1,10 @@
 name: Python CI Pipeline
 
+# Environment variables
+env:
+  APP_NAME: Python CI Project
+  PYTHON_VERSION: '3.13'
+
 # Trigger the workflow when code is pushed
 # or a pull request is created for main
 on:
@@ -28,16 +33,22 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: ${{ env.PYTHON_VERSION }}
 
       # Step 3: Install Pytest
       - name: Install Dependencies
         run: python -m pip install pytest
 
-      # Step 4: Display Python version
+      # Step 4: Display application information
+      - name: Display Application Information
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Python Version: $PYTHON_VERSION"
+
+      # Step 5: Display Python version
       - name: Display Python Version
         run: python --version
 
-      # Step 5: Run automated tests
+      # Step 6: Run automated tests
       - name: Run Pytest
         run: python -m pytest -v
