@@ -52,6 +52,11 @@ jobs:
           echo "Branch: ${{ github.ref_name }}"
           echo "Event: ${{ github.event_name }}"
 
-      # Step 7: Run automated tests
+      # Step 7: Run only on push event
+      - name: Check Push Event
+        if: github.event_name == 'push'
+        run: echo "Code was pushed to GitHub!"
+
+      # Step 8: Run automated tests
       - name: Run Pytest
         run: python -m pytest -v
